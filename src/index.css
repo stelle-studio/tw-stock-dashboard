@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - 採用 Financial Professionalism 設計理念，融合 Bento Modular Surfaces 與 Data-First Visualization
+   - 視覺風格：深色專業金融介面，結合 Glassmorphism 2.0 與 Physicality rim-light 效果
+   - 為台股交易者打造的專業分析工具，強調數據可讀性、即時性與決策效率
+   - 卡片式模組化設計，支援多時間框架 K 線圖與多維度籌碼分析的並行展示
+
+2. TYPOGRAPHY:
+   - Sans 字體：Inter 提供優秀的數字辨識度，Noto Sans TC 確保繁體中文完美呈現
+   - 選擇理由：金融數據需要極高的數字清晰度，Inter 的 tabular figures 特性適合表格與圖表
+   - Mono 字體：JetBrains Mono 用於股票代碼、價格、百分比等關鍵數據
+   - 中英混排優化：確保「2330 台積電」、「PE 15.2x」等混合文字的視覺平衡
+
+3. COLOR SYSTEM:
+   - 品牌主色：深藍色系 (Hue 240) 象徵專業、穩定與信任，符合金融產業調性
+   - --brand 映射邏輯：primary 用於主要操作按鈕，accent 用於數據高亮與互動反饋，ring 用於焦點狀態
+   - 語義色設計：
+     * success (綠色 Hue 150)：漲幅、買進建議、正向籌碼流入
+     * destructive (紅色 Hue 10)：跌幅、賣出警示、負向籌碼流出
+     * warning (琥珀色 Hue 45)：持有建議、中性評估、觀察訊號
+   - Chart colors：5 色階用於多維度數據視覺化（外資/投信/自營商/大戶/散戶）
+   - 特殊考量：台股習慣「紅漲綠跌」，destructive 色相偏向深紅而非鮮紅，避免過度刺激
+
+4. USAGE GUIDE:
+   - 布局類型：Dashboard full-width layout，支援多卡片並排（建議 12-column grid）
+   - 卡片設計：使用 backdrop-blur + subtle border + rim-light 營造層次感
+   - 推薦特效：
+     * K 線圖卡片：深色背景 + 半透明網格線 + 數據點 glow 效果
+     * 籌碼評估卡片：堆疊長條圖 + 漸層填充 + hover 時顯示詳細數值
+     * 題材熱度：使用 heatmap 色階，從 muted 到 accent 的漸變
+   - 互動規則：
+     * 所有數據卡片支援 hover 放大（scale 1.02）與 shadow 增強
+     * 時間框架切換使用 tab navigation，active 狀態加 ring 效果
+     * 操作建議使用 badge 組件，顏色對應 success/warning/destructive
+   - 響應式設計：桌面端 3-4 欄卡片，平板 2 欄，手機單欄堆疊
+   - 數據更新：即時數據使用 pulse animation，歷史數據保持靜態
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.005 240);
+  --foreground: oklch(0.15 0.02 240);
+  --card: oklch(0.99 0.003 240);
+  --card-foreground: oklch(0.15 0.02 240);
+  --popover: oklch(0.99 0.003 240);
+  --popover-foreground: oklch(0.15 0.02 240);
+  --primary: oklch(0.45 0.15 240);
+  --primary-foreground: oklch(0.98 0.005 240);
+  --secondary: oklch(0.92 0.01 240);
+  --secondary-foreground: oklch(0.20 0.02 240);
+  --muted: oklch(0.94 0.008 240);
+  --muted-foreground: oklch(0.48 0.02 240);
+  --accent: oklch(0.88 0.05 240);
+  --accent-foreground: oklch(0.20 0.02 240);
+  --destructive: oklch(0.55 0.22 10);
+  --destructive-foreground: oklch(0.98 0.005 10);
+  --border: oklch(0.88 0.01 240);
+  --input: oklch(0.88 0.01 240);
+  --ring: oklch(0.45 0.15 240);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.55 0.18 240);
+  --chart-2: oklch(0.60 0.16 280);
+  --chart-3: oklch(0.58 0.17 200);
+  --chart-4: oklch(0.62 0.15 320);
+  --chart-5: oklch(0.56 0.16 160);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.005 240);
+  --sidebar-foreground: oklch(0.20 0.02 240);
+  --sidebar-primary: oklch(0.45 0.15 240);
+  --sidebar-primary-foreground: oklch(0.98 0.005 240);
+  --sidebar-accent: oklch(0.88 0.05 240);
+  --sidebar-accent-foreground: oklch(0.20 0.02 240);
+  --sidebar-border: oklch(0.88 0.01 240);
+  --sidebar-ring: oklch(0.45 0.15 240);
+}
+
+.dark {
+  --background: oklch(0.12 0.015 240);
+  --foreground: oklch(0.92 0.01 240);
+  --card: oklch(0.15 0.018 240);
+  --card-foreground: oklch(0.92 0.01 240);
+  --popover: oklch(0.14 0.018 240);
+  --popover-foreground: oklch(0.92 0.01 240);
+  --primary: oklch(0.62 0.20 240);
+  --primary-foreground: oklch(0.12 0.015 240);
+  --secondary: oklch(0.22 0.025 240);
+  --secondary-foreground: oklch(0.88 0.01 240);
+  --muted: oklch(0.20 0.02 240);
+  --muted-foreground: oklch(0.58 0.015 240);
+  --accent: oklch(0.35 0.08 240);
+  --accent-foreground: oklch(0.92 0.01 240);
+  --destructive: oklch(0.58 0.25 10);
+  --destructive-foreground: oklch(0.95 0.01 10);
+  --border: oklch(0.25 0.025 240);
+  --input: oklch(0.25 0.025 240);
+  --ring: oklch(0.62 0.20 240);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.22 240);
+  --chart-2: oklch(0.68 0.20 280);
+  --chart-3: oklch(0.66 0.21 200);
+  --chart-4: oklch(0.70 0.19 320);
+  --chart-5: oklch(0.64 0.20 160);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.018 240);
+  --sidebar-foreground: oklch(0.88 0.01 240);
+  --sidebar-primary: oklch(0.62 0.20 240);
+  --sidebar-primary-foreground: oklch(0.12 0.015 240);
+  --sidebar-accent: oklch(0.35 0.08 240);
+  --sidebar-accent-foreground: oklch(0.92 0.01 240);
+  --sidebar-border: oklch(0.22 0.025 240);
+  --sidebar-ring: oklch(0.62 0.20 240);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
